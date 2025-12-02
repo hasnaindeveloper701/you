@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supabase Google Login</title>
+
+  <!-- Supabase CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <button id="google">Login with Google</button>
+
+  <script>
+    // 🔹 Supabase project details
+    const supabaseUrl = "https://bsflwaypdeowaargydfn.supabase.co";  
+    const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpxbXp2cXR1dXh3cXdseWphaXlrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjI4NTc1NTgsImV4cCI6MjA3ODQzMzU1OH0._YNbTcoForVSsHp7Ib0cY-Yx8wHSX5gkdqmb0I816-o";  // <-- apna anon key yahan paste karo
+
+    // 🔹 Create Supabase client
+    const client = supabase.createClient(supabaseUrl, supabaseKey);
+
+    console.log("Supabase Client Ready:", client);
+
+    // 🔹 Google Login button handler
+    document.getElementById("google").addEventListener("click", async () => {
+      
+      const { data, error } = await client.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: "http://localhost:3000", // redirect URL
+        }
+      });
+
+      if (error) {
+        console.log("Login Error ===>", error.message);
+      } else {
+        console.log("Login Success Data ===>", data);
+      }
+    });
+
+    // 🔹 Check session function
+    async function checkSession() {
+      const { data, error } = await client.auth.getSession();
+
+      if (error) {
+        console.log("Session Error:", error);
+      } else {
+        console.log("Current Session:", data);
+      }
+    }
+
+    checkSession(); // optional
+  </script>
+</body>
+</html>
